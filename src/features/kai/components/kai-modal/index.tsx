@@ -257,7 +257,7 @@ export default function KaiModal(props: IKaiModalProps) {
       />
 
       {stats && (
-        <details className="absolute right-[18px] bottom-[10px] text-[10px] text-[#bbbbbb]/70 max-lg:hidden">
+        <details className="absolute right-4.5 bottom-2.5 text-[10px] text-[#bbbbbb]/70 max-lg:hidden">
           <summary className="cursor-pointer">{TECH_LABEL}</summary>
           <dl className="mt-1 grid grid-cols-[auto_auto] gap-x-3">
             <dt>particles</dt>
@@ -278,7 +278,7 @@ export default function KaiModal(props: IKaiModalProps) {
         </p>
       )}
 
-      <div className="absolute top-[18px] left-[18px] flex flex-col items-start gap-2">
+      <div className="absolute top-4.5 left-4.5 flex flex-col items-start gap-2">
         <div className="flex gap-2.5">
           <button
             ref={exitRef}
@@ -304,7 +304,7 @@ export default function KaiModal(props: IKaiModalProps) {
         </p>
       </div>
 
-      <p className="absolute top-[21%] left-[72%] text-[9.45px] tracking-[0.16em] whitespace-nowrap uppercase max-md:top-8 max-md:right-[18px] max-md:left-auto">
+      <p className="absolute top-[21%] left-[72%] text-[9.45px] tracking-[0.16em] whitespace-nowrap uppercase max-md:top-8 max-md:right-4.5 max-md:left-auto">
         {!ready && !failed
           ? LOADING_TEXT
           : assembling
@@ -312,12 +312,12 @@ export default function KaiModal(props: IKaiModalProps) {
             : `STATUS: ${state.toUpperCase()}`}
       </p>
 
-      <div className="absolute inset-x-3 bottom-[10px] mx-auto flex max-w-[780px] flex-col items-center gap-2.5">
+      <div className="absolute inset-x-3 bottom-2.5 mx-auto flex max-w-195 flex-col items-center gap-2.5">
         <p
           aria-live="polite"
           className={cn(
             HUD_CAPTION,
-            "max-w-[560px] rounded-md text-center",
+            "max-w-140 rounded-md text-center",
             caption && "bg-[rgba(12,12,12,0.82)] px-3 py-1",
           )}
         >
@@ -358,7 +358,7 @@ export default function KaiModal(props: IKaiModalProps) {
           </div>
         )}
 
-        <form onSubmit={submit} className="flex w-full max-w-[560px] gap-1.5">
+        <form onSubmit={submit} className="flex w-full max-w-140 gap-1.5">
           <label htmlFor="kai-question" className="sr-only">
             Ask {KAI_NAME} a question
           </label>
