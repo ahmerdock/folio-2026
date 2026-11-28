@@ -65,9 +65,12 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* min-h-px: a window with no height yet (a background or hidden tab)
+          would give these fill images a height of 0, which Next warns about
+          in dev. One pixel never shows in a real window. */}
       <div
         ref={bgRef}
-        className="absolute inset-0"
+        className="absolute inset-0 min-h-px"
         style={{ background: "var(--gradient-primary)" }}
       >
         <Image
@@ -81,7 +84,7 @@ export default function Hero() {
       </div>
 
       <div ref={imageRef} className="pointer-events-none absolute inset-0 z-20">
-        <div className="absolute inset-x-0 top-0 lg:top-[clamp(2.5rem,10%,9.8125rem)] bottom-0">
+        <div className="absolute inset-x-0 top-0 lg:top-[clamp(2.5rem,10%,9.8125rem)] bottom-0 min-h-px">
           <Image
             src={HeroForegroundImg}
             alt=""
