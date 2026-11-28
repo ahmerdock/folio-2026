@@ -29,11 +29,11 @@ export default function KaiLauncher() {
         aria-haspopup="dialog"
         aria-expanded={open}
         data-bg-luma="dark"
-        className="fixed right-4 bottom-4 z-90 flex h-12 cursor-pointer items-center gap-2.5 rounded-full border border-[#e8ff76]/35 bg-[rgba(12,12,12,0.88)] pr-4 pl-2 text-xs font-medium tracking-[0.14em] text-[#e8ff76] uppercase shadow-[0_0_24px_rgba(232,255,118,0.22)] backdrop-blur-[6px] transition-[box-shadow,border-color] hover:border-[#e8ff76]/70 hover:shadow-[0_0_32px_rgba(232,255,118,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8ff76] max-sm:pr-2 sm:right-6 sm:bottom-6"
+        className="fixed right-4 bottom-4 z-90 flex h-12 cursor-pointer items-center gap-2.5 rounded-full border border-lime/35 bg-jet-black/88 pr-4 pl-2 text-xs font-medium tracking-[0.14em] text-lime uppercase shadow-[0_0_24px_color-mix(in_srgb,var(--color-lime)_22%,transparent)] backdrop-blur-[6px] transition-[box-shadow,border-color] hover:border-lime/70 hover:shadow-[0_0_32px_color-mix(in_srgb,var(--color-lime)_40%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime max-sm:pr-2 sm:right-6 sm:bottom-6"
       >
         <span
           aria-hidden
-          className="relative grid size-8 place-items-center rounded-full border border-[#e8ff76]/50 bg-[radial-gradient(circle,#fde3d6_0%,#d35516_24%,#b63331_48%,#1a0707_76%)] motion-safe:animate-[kai-orb_2.6s_ease-in-out_infinite]"
+          className="relative grid size-8 place-items-center rounded-full border border-lime/50 bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-ember)_15%,white)_0%,var(--color-ember)_24%,var(--color-primary)_48%,color-mix(in_srgb,var(--color-primary)_10%,var(--color-jet-black))_76%)] motion-safe:animate-[kai-orb_2.6s_ease-in-out_infinite]"
         />
         <span className="max-sm:sr-only">{LAUNCHER_LABEL}</span>
       </button>

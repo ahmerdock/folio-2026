@@ -242,7 +242,7 @@ export default function KaiModal(props: IKaiModalProps) {
       data-bg-luma="dark"
       className={cn(
         mono.className,
-        "fixed inset-0 z-200 overflow-hidden bg-black text-[#e8ff76] motion-safe:animate-[kai-fade_0.5s_ease-out]",
+        "fixed inset-0 z-200 overflow-hidden bg-black text-lime motion-safe:animate-[kai-fade_0.5s_ease-out]",
       )}
     >
       <canvas
@@ -253,11 +253,11 @@ export default function KaiModal(props: IKaiModalProps) {
       <div
         ref={handRingRef}
         aria-hidden
-        className="pointer-events-none absolute top-0 left-0 size-10 rounded-full border-2 border-[#b63331] opacity-0 shadow-[0_0_18px_rgba(182,51,49,0.65)] transition-[opacity,scale]"
+        className="pointer-events-none absolute top-0 left-0 size-10 rounded-full border-2 border-primary opacity-0 shadow-[0_0_18px_color-mix(in_srgb,var(--color-primary)_65%,transparent)] transition-[opacity,scale]"
       />
 
       {stats && (
-        <details className="absolute right-4.5 bottom-2.5 text-[10px] text-[#bbbbbb]/70 max-lg:hidden">
+        <details className="absolute right-4.5 bottom-2.5 text-[10px] text-charcoal/70 max-lg:hidden">
           <summary className="cursor-pointer">{TECH_LABEL}</summary>
           <dl className="mt-1 grid grid-cols-[auto_auto] gap-x-3">
             <dt>particles</dt>
@@ -273,7 +273,7 @@ export default function KaiModal(props: IKaiModalProps) {
       )}
 
       {failed && (
-        <p className="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center text-sm text-[#bbbbbb]">
+        <p className="absolute inset-x-6 top-1/2 -translate-y-1/2 text-center text-sm text-charcoal">
           {NO_WEBGL_TEXT}
         </p>
       )}
@@ -299,7 +299,7 @@ export default function KaiModal(props: IKaiModalProps) {
             {HAND_BUTTON_LABELS[hand.status]}
           </button>
         </div>
-        <p className="text-[10px] tracking-[0.12em] text-[#e8ff76]/55 max-md:hidden">
+        <p className="text-[10px] tracking-[0.12em] text-lime/55 max-md:hidden">
           {hand.status === "active" ? HAND_ACTIVE_HINT : HAND_PRIVACY_NOTE}
         </p>
       </div>
@@ -318,7 +318,7 @@ export default function KaiModal(props: IKaiModalProps) {
           className={cn(
             HUD_CAPTION,
             "max-w-140 rounded-md text-center",
-            caption && "bg-[rgba(12,12,12,0.82)] px-3 py-1",
+            caption && "bg-jet-black/82 px-3 py-1",
           )}
         >
           <span className="sr-only">{KAI_NAME}: </span>
@@ -453,7 +453,7 @@ export default function KaiModal(props: IKaiModalProps) {
         {assistant.canListen && (
           <p
             id="kai-mic-note"
-            className="text-center text-[10px] leading-3.5 tracking-[0.04em] text-[#bbbbbb]/70"
+            className="text-center text-[10px] leading-3.5 tracking-[0.04em] text-charcoal/70"
           >
             {MIC_PRIVACY_NOTE}
           </p>
