@@ -8,6 +8,7 @@ import {
   ART_JAW,
   ART_HEAD_WIDTH,
   ART_HEADROOM_DESKTOP,
+  ART_JAW_DROP,
   ART_MOUTH,
   ART_SOURCE,
   ART_THINK_CORE,
@@ -317,6 +318,8 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
         },
         uLips: { value: 1 },
         uLipsOn: { value: 0 },
+        uJawOpen: { value: 0 },
+        uJawDrop: { value: ART_JAW_DROP },
         uTime: { value: 0 },
         uThinkCore: {
           value: new THREE.Vector2(ART_THINK_CORE.x, ART_THINK_CORE.y),
@@ -589,6 +592,8 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
           ((talking && bloom >= 1 ? 1 : 0) - lipsOn) * (1 - Math.exp(-dt * 8));
         uniforms.uLips.value = lips;
         uniforms.uLipsOn.value = lipsOn < 0.002 ? 0 : lipsOn;
+        // The chin follows the same mouth drawing, so lips and jaw move as one.
+        uniforms.uJawOpen.value = lipsOn < 0.002 ? 0 : lips * lipsOn;
 
         uniforms.uAssembly.value = assembly;
         uniforms.uBuild.value = smooth(0.34, 0.62, assembly);

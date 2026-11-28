@@ -208,6 +208,9 @@ export const MAX_PIXEL_RATIO = 2;
 // The lips, as a soft ellipse in image space (y up). Inside it the speaking
 // artwork switches between closed, half open and open lips with the voice.
 export const ART_MOUTH = { x: 0.5, y: 0.431, rx: 0.085, ry: 0.05 };
+// How far the chin drops with a fully open mouth, as a share of the artwork.
+// Everything from just below the lips down to the chin moves with it.
+export const ART_JAW_DROP = 0.012;
 // How long the browser voice counts as speaking after each word.
 export const WORD_LIPS_S = 0.5;
 // Anime-style mouth flaps. Each drawing is held for a random beat between

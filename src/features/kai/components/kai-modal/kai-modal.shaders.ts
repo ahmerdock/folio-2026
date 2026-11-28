@@ -47,6 +47,9 @@ uniform sampler2D uHeadMask;
 uniform float uYaw;
 uniform float uPitch;
 uniform float uBreath;
+uniform vec4 uMouth;
+uniform float uJawOpen;
+uniform float uJawDrop;
 ${SIDE_FADE}
 
 varying vec2 vUv;
@@ -128,6 +131,17 @@ void main() {
     }
     // Slightly larger tiles cover the gaps a rotation opens.
     vGrow = 1.0 + turn * 0.6;
+  }
+
+  // Talking: the jaw drops as the mouth opens. Nothing above the lips moves;
+  // below them the pull grows to full by the chin, and stops at the
+  // jawline, so the neck stays put and the chin slides over it.
+  if (uJawOpen > 0.0) {
+    float jaw = smoothstep(uMouth.y + 0.005, uMouth.y - 0.06, target.y)
+      * texture2D(uHeadMask, target).r;
+    home.y -= uJawOpen * uJawDrop * jaw;
+    // Slightly larger tiles close the gaps the stretch opens.
+    vGrow = max(vGrow, 1.0 + uJawOpen * jaw * 0.5);
   }
 
   // Breath: the chest swells from a low anchor, so the head barely moves.
