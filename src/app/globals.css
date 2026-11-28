@@ -22,6 +22,7 @@
   --background-image-wipe: var(--gradient-wipe);
   --background-image-halo: var(--gradient-halo);
   --background-image-ember: var(--gradient-ember);
+  --shadow-photo: 0 30px 80px #00000066;
 }
 
 :root {

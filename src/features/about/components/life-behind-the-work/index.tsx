@@ -47,7 +47,7 @@ export default function LifeBehindTheWork() {
                     "--hover-scale": 1,
                   } as CSSProperties
                 }
-                className="relative aspect-23/31 rotate-(--tilt) overflow-clip rounded-2xl border-[11px] border-white shadow-[0_30px_80px_#00000066] sm:rounded-[20px] sm:border-20 md:rounded-3xl lg:scale-(--hover-scale) lg:rounded-[40px]"
+                className="relative aspect-23/31 rotate-(--tilt) overflow-clip rounded-2xl border-11 border-white shadow-photo sm:rounded-[20px] sm:border-20 md:rounded-3xl lg:scale-(--hover-scale) lg:rounded-[40px]"
               >
                 <Image
                   src={image}
