@@ -80,6 +80,8 @@ export default function KaiModal(props: IKaiModalProps) {
     tap: 0,
     effects: true,
     voiceLevel: -1,
+    voiceActive: false,
+    wordAt: 0,
   });
 
   const [soundOn, setSoundOn] = useState(true);
@@ -113,7 +115,8 @@ export default function KaiModal(props: IKaiModalProps) {
   useIsomorphicLayoutEffect(() => {
     inputRef.current.state = state;
     inputRef.current.effects = effects;
-  }, [state, effects]);
+    inputRef.current.voiceActive = assistant.status === "speaking";
+  }, [state, effects, assistant.status]);
 
   // The sound starts with the assembly, once the artwork has loaded.
   useEffect(() => {

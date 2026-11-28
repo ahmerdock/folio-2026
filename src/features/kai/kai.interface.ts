@@ -23,6 +23,10 @@ export interface IKaiInput {
   effects: boolean;
   // Measured loudness of Kai's voice (0..1), or -1 when it can't be measured.
   voiceLevel: number;
+  // Kai is really speaking (not a state picked from the preview pills).
+  voiceActive: boolean;
+  // performance.now() of the browser voice's latest word, for lip timing.
+  wordAt: number;
 }
 
 export interface IKaiStats {

@@ -273,7 +273,9 @@ export default function useAssistant(
       };
       // Word by word, where the browser reports it.
       utterance.onboundary = (e) => {
-        if (e.name === "word") speechClockRef.current.chars = e.charIndex;
+        if (e.name !== "word") return;
+        speechClockRef.current.chars = e.charIndex;
+        inputRef.current.wordAt = performance.now();
       };
       utterance.onend = () => endVoice(token);
       utterance.onerror = (e) => {
@@ -284,7 +286,7 @@ export default function useAssistant(
       setStatus("speaking");
       synth.speak(utterance);
     },
-    [endVoice, setStatus],
+    [endVoice, inputRef, setStatus],
   );
 
   // Drives the face from the real loudness of the voice.

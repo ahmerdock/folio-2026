@@ -8,6 +8,7 @@ import {
   ART_JAW,
   ART_HEAD_WIDTH,
   ART_HEADROOM_DESKTOP,
+  ART_MOUTH,
   ART_SOURCE,
   ART_THINK_CORE,
   BLOOM_S,
@@ -21,6 +22,12 @@ import {
   MOBILE_MAX_WIDTH,
   THINK_FADE_S,
   TILE_CELL_DESKTOP,
+  LIPS_BLEND_S,
+  LIPS_HOLD_MAX_S,
+  LIPS_HOLD_MIN_S,
+  LIPS_PAUSE_S,
+  LIPS_SPEECH_LEVEL,
+  WORD_LIPS_S,
   TILE_CELL_MOBILE,
   TILE_MIN_LEVEL,
   WAVE_S,
@@ -39,6 +46,12 @@ import {
 } from "./kai-modal.shaders";
 
 const BLOOM_REACH = 1;
+// One round of mouth drawings while talking: open, half, closed, half.
+const FLAP_CYCLE = [2, 1, 0, 1];
+// How long a drawing is held, varied so the rhythm never looks mechanical.
+const flapBeat = () =>
+  LIPS_HOLD_MIN_S + Math.random() * (LIPS_HOLD_MAX_S - LIPS_HOLD_MIN_S);
+
 const smooth = (e0: number, e1: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
   return t * t * (3 - 2 * t);
@@ -129,6 +142,8 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
         backdrop,
         mask,
         headMask,
+        speakingClosed,
+        speakingHalf,
       ] = await Promise.all(
         [
           KAI_ART.idle,
@@ -140,6 +155,8 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
           KAI_ART.backdrop,
           KAI_ART.mask,
           KAI_ART.head,
+          KAI_ART.speakingClosed,
+          KAI_ART.speakingHalf,
         ].map(loadImage),
       );
       if (cancelled) return;
@@ -175,6 +192,8 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
       const backdropTex = toTexture(backdrop);
       const maskTex = toTexture(mask);
       const headMaskTex = toTexture(headMask);
+      const lipsClosedTex = toTexture(speakingClosed);
+      const lipsHalfTex = toTexture(speakingHalf);
 
       const artCenter = new THREE.Vector2();
       const artHalf = new THREE.Vector2(1, 1);
@@ -286,6 +305,18 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
         uBuild: { value: 0 },
         uFlare: { value: 0 },
         uThink: { value: 0 },
+        uLipsClosed: { value: lipsClosedTex },
+        uLipsHalf: { value: lipsHalfTex },
+        uMouth: {
+          value: new THREE.Vector4(
+            ART_MOUTH.x,
+            ART_MOUTH.y,
+            ART_MOUTH.rx,
+            ART_MOUTH.ry,
+          ),
+        },
+        uLips: { value: 1 },
+        uLipsOn: { value: 0 },
         uTime: { value: 0 },
         uThinkCore: {
           value: new THREE.Vector2(ART_THINK_CORE.x, ART_THINK_CORE.y),
@@ -408,6 +439,17 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
       let toState: TKaiState = input.state;
       let bloom = 1;
       let think = 0;
+      let lips = 1;
+      let lipsOn = 0;
+      let voice = 0;
+      let mouth = 2;
+      let flapStep = 0;
+      let flapHeld = 0;
+      let flapFor = LIPS_HOLD_MAX_S;
+      let quietFor = 0;
+      let envelope = 0;
+      let rising = false;
+      let lastWordAt = 0;
       let pointerOn = 0;
       let flare = 0;
       let waveAge = -1;
@@ -482,6 +524,71 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
           Math.min(Math.abs(thinking - think), dt / THINK_FADE_S);
         uniforms.uThink.value = think;
         uniforms.uTime.value = time;
+
+        // Lips flap like anime. While Kai is speaking, the mouth keeps
+        // cycling open, half, closed, half, each drawing held for a slightly
+        // random beat, and every new rise in loudness (a syllable starting)
+        // snaps it open again. Loudness only decides speaking or silent. When
+        // the voice goes quiet the mouth eases shut and, once the quiet lasts
+        // LIPS_PAUSE_S, holds closed as a real pause until speech resumes, so
+        // a flap's quick close and a pause never stack. The browser voice
+        // can't be measured, so its words stand in for syllables. Only real
+        // speech moves the lips; the preview stays open.
+        const talking = fx && input.voiceActive && toState === "speaking";
+        if (!talking) {
+          mouth = 2;
+          flapStep = 0;
+          flapHeld = 0;
+          quietFor = 0;
+        } else {
+          let sounding: boolean;
+          let onset: boolean;
+          if (input.voiceLevel >= 0) {
+            voice += (input.voiceLevel - voice) * (1 - Math.exp(-dt * 25));
+            envelope += (voice - envelope) * (1 - Math.exp(-dt * 4));
+            sounding = voice > LIPS_SPEECH_LEVEL;
+            onset = !rising && voice > envelope + 0.08;
+            if (onset) rising = true;
+            if (voice < envelope) rising = false;
+          } else {
+            sounding = (now - input.wordAt) / 1000 < WORD_LIPS_S;
+            onset = input.wordAt !== lastWordAt;
+            lastWordAt = input.wordAt;
+          }
+          quietFor = sounding ? 0 : quietFor + dt;
+          flapHeld += dt;
+
+          if (quietFor >= LIPS_PAUSE_S) {
+            // A real pause: closed until the voice comes back, which then
+            // starts again from open.
+            mouth = 0;
+            flapStep = 0;
+            flapHeld = 0;
+          } else if (!sounding) {
+            // Going quiet: step down toward closed, never back open.
+            if (mouth > 0 && flapHeld >= LIPS_HOLD_MIN_S) {
+              mouth -= 1;
+              flapHeld = 0;
+            }
+          } else if (onset && mouth !== 2 && flapHeld >= LIPS_HOLD_MIN_S) {
+            flapStep = 0;
+            mouth = FLAP_CYCLE[0];
+            flapHeld = 0;
+            flapFor = flapBeat();
+          } else if (flapHeld >= flapFor) {
+            flapStep = (flapStep + 1) % FLAP_CYCLE.length;
+            mouth = FLAP_CYCLE[flapStep];
+            flapHeld = 0;
+            flapFor = flapBeat();
+          }
+        }
+        const mouthTarget = mouth / 2;
+        const step = dt / LIPS_BLEND_S / 2;
+        lips += Math.max(-step, Math.min(step, mouthTarget - lips));
+        lipsOn +=
+          ((talking && bloom >= 1 ? 1 : 0) - lipsOn) * (1 - Math.exp(-dt * 8));
+        uniforms.uLips.value = lips;
+        uniforms.uLipsOn.value = lipsOn < 0.002 ? 0 : lipsOn;
 
         uniforms.uAssembly.value = assembly;
         uniforms.uBuild.value = smooth(0.34, 0.62, assembly);
@@ -628,6 +735,8 @@ export default function useKaiScene(inputRef: RefObject<IKaiInput>) {
           backdropTex,
           maskTex,
           headMaskTex,
+          lipsClosedTex,
+          lipsHalfTex,
         ].forEach((t) => t.dispose());
         renderer.dispose();
       };

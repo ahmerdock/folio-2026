@@ -189,6 +189,11 @@ uniform float uThink;
 uniform float uTime;
 uniform vec2 uThinkCore;
 uniform sampler2D uHeadMask;
+uniform sampler2D uLipsClosed;
+uniform sampler2D uLipsHalf;
+uniform vec4 uMouth;
+uniform float uLips;
+uniform float uLipsOn;
 ${WAVE}
 
 varying vec2 vUv;
@@ -224,6 +229,23 @@ void main() {
   }
 
   vec3 col = mood;
+
+  // Lip sync: around the mouth, the speaking artwork switches between its
+  // closed, half open and open lips as the voice gets louder. All three share
+  // one framing, so only the lips change.
+  if (uLipsOn > 0.0) {
+    vec2 m = (uv - uMouth.xy) / uMouth.zw;
+    float w = (1.0 - smoothstep(0.55, 1.0, length(m))) * uLipsOn;
+    if (w > 0.0) {
+      vec3 closed = texture2D(uLipsClosed, uv).rgb;
+      vec3 halfOpen = texture2D(uLipsHalf, uv).rgb;
+      vec3 open = texture2D(uTo, uv).rgb;
+      vec3 lips = uLips < 0.5
+        ? mix(closed, halfOpen, uLips * 2.0)
+        : mix(halfOpen, open, uLips * 2.0 - 1.0);
+      col = mix(col, lips, w);
+    }
+  }
   if (uIgnite < 1.0) {
     // Until the face lights, landed tiles show the half-built artwork.
     vec3 built = mix(texture2D(uEarly, uv).rgb, texture2D(uLate, uv).rgb, uBuild);

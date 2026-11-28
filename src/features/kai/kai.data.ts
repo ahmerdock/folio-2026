@@ -160,6 +160,9 @@ export const KAI_ART = {
   listening: "/kai/kai-listening.webp",
   thinking: "/kai/kai-thinking.webp",
   speaking: "/kai/kai-speaking.webp",
+  // The speaking artwork with the lips closed and half open, for lip sync.
+  speakingClosed: "/kai/kai-speaking-closed.webp",
+  speakingHalf: "/kai/kai-speaking-half.webp",
   early: "/kai/kai-assembly-early.webp",
   late: "/kai/kai-assembly-late.webp",
   backdrop: "/kai/kai-backdrop.webp",
@@ -201,6 +204,21 @@ export const WORLD_MIN_LEVEL = 7;
 export const WORLD_ANCHOR_Y = 1;
 export const MOBILE_MAX_WIDTH = 768;
 export const MAX_PIXEL_RATIO = 2;
+
+// The lips, as a soft ellipse in image space (y up). Inside it the speaking
+// artwork switches between closed, half open and open lips with the voice.
+export const ART_MOUTH = { x: 0.5, y: 0.431, rx: 0.085, ry: 0.05 };
+// How long the browser voice counts as speaking after each word.
+export const WORD_LIPS_S = 0.5;
+// Anime-style mouth flaps. Each drawing is held for a random beat between
+// these two lengths; a switch is softened for LIPS_BLEND_S. The voice counts
+// as speaking above LIPS_SPEECH_LEVEL (0 to 1), and quiet that lasts
+// LIPS_PAUSE_S is a pause, with the mouth held closed.
+export const LIPS_HOLD_MIN_S = 0.08;
+export const LIPS_HOLD_MAX_S = 0.15;
+export const LIPS_BLEND_S = 0.04;
+export const LIPS_SPEECH_LEVEL = 0.08;
+export const LIPS_PAUSE_S = 0.15;
 
 // The point of light on the forehead in the thinking artwork. While Kai
 // thinks, it pulses and a glint circles it.
