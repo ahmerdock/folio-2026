@@ -7,7 +7,7 @@ export const APP_POLICIES: IAppPolicyLink[] = [
   {
     slug: "pay-slice",
     name: "Pay Slice",
-    description: "Expense planning app. Your budget stays on your device.",
+    description: "Expense planning app. No account, optional Drive backup.",
     lastUpdated: PAY_SLICE_POLICY.lastUpdated,
   },
   {
