@@ -9,7 +9,7 @@ export const PAY_SLICE_POLICY: IPrivacyPolicy = {
   intro:
     'Pay Slice ("the app") is an expense planning app for Android, developed by Ahmer Dock ("I", "me"). This policy explains what information the app handles.',
   summary: [
-    "Pay Slice does not collect your personal information. Each time you open it, it sends one anonymous launch event, described below. If you choose to turn on Google Drive backup, your budget is saved to your own Google Drive. It never comes to me.",
+    "Pay Slice doesn't send your personal information to me. Each time you open it, it sends one anonymous launch event, described below. If you choose to turn on Google Drive backup, your budget is saved to your own Google Drive. It never comes to me.",
   ],
   sections: [
     {
@@ -45,7 +45,7 @@ export const PAY_SLICE_POLICY: IPrivacyPolicy = {
         "Permission used: access to Pay Slice's own hidden folder in your Google Drive only (drive.appdata). Pay Slice cannot see or change any of your other files.",
         "What is stored: one backup file with your income, categories and past months. Theme and tips are not included.",
         "When: only when you tap Back up now. Restore replaces this phone's data only after you confirm.",
-        "Where: in your Google account, under Google's Terms and Privacy Policy. It counts toward your Drive storage.",
+        "Where: in your Google account, under Google's [Terms](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy). It counts toward your Drive storage.",
       ],
       closing: [
         "Pay Slice's use of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
@@ -66,7 +66,7 @@ export const PAY_SLICE_POLICY: IPrivacyPolicy = {
     {
       title: "Data deletion",
       paragraphs: [
-        "Your data lives on your device, plus your own Google Drive if you use backup, so you control it fully. Uninstalling the app, or clearing its storage in Android settings, permanently deletes everything the app has saved on your phone. The anonymous launch events already sent contain no personal information and are not linked to you.",
+        "Your data lives on your device, plus your own Google Drive if you use backup, so you control it fully. Uninstalling does not delete your Google Drive backup. Delete it first in Settings > Backup, or in Google Drive as described below. The anonymous launch events already sent contain no personal information and are not linked to you.",
         "To delete your backup, open Settings > Backup and tap Delete backup. You can also remove it in Google Drive on the web: Settings > Manage apps > Pay Slice > Delete hidden app data.",
         "Disconnect signs you out on this phone. To remove Pay Slice's access entirely, go to your Google Account > Security > Third-party apps. Google may then delete Pay Slice's hidden folder, including your backup.",
         "Android's own cloud backup is still turned off.",

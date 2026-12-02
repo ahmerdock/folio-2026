@@ -98,7 +98,9 @@ export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
                             aria-hidden="true"
                             className="mt-[0.65em] size-2 shrink-0 rounded-full bg-primary"
                           />
-                          <PolicyText text={item} />
+                          <span>
+                            <PolicyText text={item} />
+                          </span>
                         </li>
                       ))}
                     </ul>
