@@ -1,3 +1,4 @@
+import { WORKS } from "@/data/works";
 import { IWorkDetails } from "@/interfaces";
 import { PROJECT_1_DETAILS } from "./project-1";
 import { PROJECT_2_DETAILS } from "./project-2";
@@ -15,8 +16,15 @@ const WORK_DETAILS: IWorkDetails[] = [
   PROJECT_5_DETAILS,
 ];
 
-export const WORK_DETAIL_SLUGS = WORK_DETAILS.map((details) => details.slug);
+// A hidden project keeps its details here but gets no page.
+const VISIBLE_WORK_DETAILS = WORK_DETAILS.filter((details) =>
+  WORKS.some((work) => work.slug === details.slug),
+);
+
+export const WORK_DETAIL_SLUGS = VISIBLE_WORK_DETAILS.map(
+  (details) => details.slug,
+);
 
 export function getWorkDetails(slug: string) {
-  return WORK_DETAILS.find((details) => details.slug === slug);
+  return VISIBLE_WORK_DETAILS.find((details) => details.slug === slug);
 }

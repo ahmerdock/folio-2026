@@ -29,6 +29,9 @@ interface IWorkBase {
   description: string;
   tags: string[];
   listImage: StaticImageData;
+  // Kept in the code but left off the site: no list entry, no home card, no
+  // page, no sitemap entry.
+  hidden?: boolean;
 }
 
 // A featured work (at most MAX_FEATURED_WORK of them) also carries what the

@@ -15,10 +15,10 @@ import { IFeaturedWork, IWork } from "@/interfaces";
 
 export const MAX_FEATURED_WORK = 5;
 
-// Every project, in the order they were added. The works page shows them in a
-// random order on each visit; the home page's stack shows the featured ones in
-// this order.
-export const WORKS: IWork[] = [
+// Every project, in the order they were added, hidden ones included. The
+// works page shows them in a random order on each visit; the home page's stack
+// shows the featured ones in this order.
+export const ALL_WORKS: IWork[] = [
   {
     slug: "armored-mma-cage-calls",
     title: "Armored MMA - Cage Calls",
@@ -58,6 +58,8 @@ export const WORKS: IWork[] = [
   {
     slug: "atx-pay",
     title: "ATX Pay",
+    // Off the site until the app launches; set to false to bring it back.
+    hidden: true,
     description:
       "ATX Pay is a crypto payments platform for UAE merchants, who accept crypto in store and online and settle in AED. I am building and shipping its mobile app for iOS and Android, in English and Arabic.",
     tags: ["Mobile", "Frontend", "DevOps"],
@@ -80,6 +82,9 @@ export const WORKS: IWork[] = [
     imagePaneColor: "#1b7556",
   },
 ];
+
+// What the site shows: every project that isn't hidden.
+export const WORKS: IWork[] = ALL_WORKS.filter((work) => !work.hidden);
 
 export function getWorkHref(slug: string) {
   return `${ROUTES.WORKS}/${slug}`;
@@ -113,6 +118,6 @@ if (FEATURED_WORKS.length > MAX_FEATURED_WORK) {
     `At most ${MAX_FEATURED_WORK} projects can be featured, found ${FEATURED_WORKS.length}.`,
   );
 }
-if (new Set(WORKS.map((work) => work.slug)).size !== WORKS.length) {
+if (new Set(ALL_WORKS.map((work) => work.slug)).size !== ALL_WORKS.length) {
   throw new Error("Every work needs its own slug.");
 }
