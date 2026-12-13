@@ -79,18 +79,35 @@ export interface IWorkDetails {
   };
 }
 
-export interface IPolicySection {
-  title: string;
+export interface IPolicyTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface IPolicyContent {
   paragraphs?: string[];
   listIntro?: string;
   list?: string[];
+  table?: IPolicyTable;
   closing?: string[];
+}
+
+export interface IPolicySubsection extends IPolicyContent {
+  title: string;
+}
+
+export interface IPolicySection extends IPolicySubsection {
+  // Anchor for deep links, e.g. a Play Console "delete your data" URL.
+  id?: string;
+  subsections?: IPolicySubsection[];
 }
 
 export interface IPrivacyPolicy {
   captionPrefix: string;
   captionEmphasis: string;
   captionSuffix: string;
+  // Defaults to "Last updated".
+  dateLabel?: string;
   lastUpdated: string;
   intro: string;
   summary: string[];

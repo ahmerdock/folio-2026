@@ -1,5 +1,6 @@
 import { IAppPolicyLink } from "@/interfaces";
 import { COUCH_BEAM_POLICY } from "./couch-beam";
+import { HEISTORY_POLICY } from "./heistory";
 import { PAY_SLICE_POLICY } from "./pay-slice";
 import { SIMPLI_NOTI_POLICY } from "./simpli-noti";
 
@@ -21,5 +22,11 @@ export const APP_POLICIES: IAppPolicyLink[] = [
     name: "Simpli Noti",
     description: "Reminder app. Reminders are stored only on your device.",
     lastUpdated: SIMPLI_NOTI_POLICY.lastUpdated,
+  },
+  {
+    slug: "heistory",
+    name: "Heistory",
+    description: "Heist game. No ads, no purchases, play without an account.",
+    lastUpdated: HEISTORY_POLICY.lastUpdated,
   },
 ];

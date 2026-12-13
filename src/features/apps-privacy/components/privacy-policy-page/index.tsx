@@ -6,8 +6,8 @@ import {
   PRIVACY_SUMMARY_LABEL,
   PRIVACY_TITLE,
 } from "./privacy-policy-page.data";
+import PolicyContent from "../policy-content";
 import PolicySection from "../policy-section";
-import PolicyText from "../policy-text";
 import { IPrivacyPolicyPageProps } from "./privacy-policy-page.interface";
 
 export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
@@ -16,6 +16,7 @@ export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
     captionPrefix,
     captionEmphasis,
     captionSuffix,
+    dateLabel = "Last updated",
     lastUpdated,
     intro,
     summary,
@@ -40,7 +41,7 @@ export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
             {PRIVACY_TITLE}
           </h1>
           <p className="text-charcoal text-(length:--_typography---font-sizes--body--md)">
-            Last updated: {lastUpdated}
+            {dateLabel}: {lastUpdated}
           </p>
         </header>
 
@@ -79,40 +80,24 @@ export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
           </aside>
 
           <div className="flex flex-col">
-            {sections.map(
-              ({ title, paragraphs, listIntro, list, closing }, index) => (
-                <PolicySection key={title} number={index + 1} title={title}>
-                  {paragraphs?.map((text) => (
-                    <p key={text}>
-                      <PolicyText text={text} />
-                    </p>
-                  ))}
-                  {listIntro && (
-                    <p className="text-white-secondary">{listIntro}</p>
-                  )}
-                  {list && (
-                    <ul className="flex flex-col gap-3">
-                      {list.map((item) => (
-                        <li key={item} className="flex items-start gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-[0.65em] size-2 shrink-0 rounded-full bg-primary"
-                          />
-                          <span>
-                            <PolicyText text={item} />
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {closing?.map((text) => (
-                    <p key={text}>
-                      <PolicyText text={text} />
-                    </p>
-                  ))}
-                </PolicySection>
-              ),
-            )}
+            {sections.map(({ id, title, subsections, ...content }, index) => (
+              <PolicySection
+                key={title}
+                id={id}
+                number={index + 1}
+                title={title}
+              >
+                <PolicyContent content={content} />
+                {subsections?.map((subsection) => (
+                  <div key={subsection.title} className="mt-4 flex flex-col gap-4">
+                    <h3 className="text-2xl leading-none tracking-tight text-white-secondary uppercase md:text-3xl">
+                      {subsection.title}
+                    </h3>
+                    <PolicyContent content={subsection} />
+                  </div>
+                ))}
+              </PolicySection>
+            ))}
 
             <PolicySection
               number={sections.length + 1}
