@@ -10,7 +10,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
   lastUpdated: "December 13, 2026",
   intro: `This policy covers the Heistory game for Android ("the app"), published on Google Play by Ahmer Dock ("we", "us"). Contact: ${CONTACT_EMAIL}.`,
   summary: [
-    "Heistory has no ads, no purchases and no analytics events.",
+    "Heistory has no ads, no purchases and no analytics beyond an anonymous launch count.",
     "You can play without an account, without giving a name and without an internet connection.",
     "This page lists everything the app sends off your phone, why, who handles it, how long it is kept and how to delete it.",
   ],
@@ -66,6 +66,12 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
           ],
         },
         {
+          title: "App updates and launch counts (everyone, release builds)",
+          paragraphs: [
+            "To deliver fixes without a store update, the app asks Expo for an update when it starts. Each check sends a random ID that Expo's library creates once per install (the EAS client ID), your platform (Android) and the app's build version, and Expo sees your IP address. Each time the app starts from closed, it also sends Expo one launch event with that same ID, the app version, the platform and your Android version, so we can count how many people play and on which versions. The ID is not your account ID and is not linked to your name or email. Both are needed to keep the game working and up to date, so there is no switch to turn them off.",
+          ],
+        },
+        {
           title: "What stays on your phone",
           paragraphs: [
             'Your best times, your last runs, your settings, the cached boards and ghosts, and your sign-in session are stored on your phone. The app does not back them up to Google\'s cloud backup. Uninstalling the app removes them, but **uninstalling does not delete your data on our server**; see [Delete your data](#delete-your-data) below.',
@@ -103,6 +109,11 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
             "Crash reports and the Sentry installation ID",
           ],
           [
+            "650 Industries, Inc. (Expo)",
+            "App updates and launch counts",
+            "The EAS client ID, app version, platform, Android version, IP address",
+          ],
+          [
             "Microsoft Corporation (Clarity)",
             "Session recordings, only if you turn them on",
             "Recordings, taps, device details, the Clarity per-install ID, IP address",
@@ -133,6 +144,10 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
           ],
           ["Upload IP records", "10 minutes"],
           ["Transfer passes", "7 days, or until used"],
+          [
+            "Update checks and launch events (Expo)",
+            "Set by Expo, under [Expo's privacy policy](https://expo.dev/privacy)",
+          ],
           ["Crash reports (Sentry)", "30 days"],
           [
             "Session recordings (Clarity)",
