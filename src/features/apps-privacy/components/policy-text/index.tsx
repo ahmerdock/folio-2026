@@ -11,6 +11,8 @@ export default function PolicyText(props: IPolicyTextProps) {
   let cursor = 0;
   for (const match of text.matchAll(INLINE_PATTERN)) {
     const [whole, label, href, bold] = match;
+    // Only off-site links open in a new tab.
+    const isExternal = /^https?:/.test(href ?? "");
     if (match.index > cursor) nodes.push(text.slice(cursor, match.index));
     nodes.push(
       bold ? (
@@ -21,8 +23,8 @@ export default function PolicyText(props: IPolicyTextProps) {
         <a
           key={match.index}
           href={href}
-          target={href.startsWith("#") ? undefined : "_blank"}
-          rel={href.startsWith("#") ? undefined : "noopener noreferrer"}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
           className="text-white-secondary underline decoration-primary decoration-2 underline-offset-4"
         >
           {label}

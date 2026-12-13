@@ -88,6 +88,8 @@ export interface IPolicyContent {
   paragraphs?: string[];
   listIntro?: string;
   list?: string[];
+  // Numbered steps instead of bullets.
+  ordered?: boolean;
   table?: IPolicyTable;
   closing?: string[];
 }
@@ -106,6 +108,8 @@ export interface IPrivacyPolicy {
   captionPrefix: string;
   captionEmphasis: string;
   captionSuffix: string;
+  // Defaults to "Privacy Policy".
+  title?: string;
   // Defaults to "Last updated".
   dateLabel?: string;
   lastUpdated: string;

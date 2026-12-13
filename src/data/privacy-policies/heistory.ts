@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL } from "@/constants";
+import { ROUTES } from "@/constants/routes";
 import { IPrivacyPolicy } from "@/interfaces";
 
 export const HEISTORY_POLICY: IPrivacyPolicy = {
@@ -148,6 +149,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
       id: "delete-your-data",
       title: "Delete your data",
       paragraphs: [
+        `Step-by-step guide: [Delete your Heistory data](${ROUTES.APPS_PRIVACY}/heistory/delete-data).`,
         "**In the app:** open Settings and tap **Delete my data**, then **Delete**. This needs an internet connection. It deletes, on our server: your account, your Google link, your name and name history, your runs, your all-time and weekly board entries, any transfer pass and your upload records. It also clears your best times and runs on the phone, turns session recordings off, and starts you over as a new player with a new name. Your sound, music and haptics settings stay. It cannot be undone.",
         `**By email, if you linked Google and can't use the app:** email ${CONTACT_EMAIL} **from the Google address linked to your player**, with your player name. We check that the address matches the one linked to that player and send a separate email to that address asking you to confirm. Once you reply, we delete the same data as the in-app delete within 30 days of your request and email you when it's done. We can't act on requests from any other address, or ones that aren't confirmed.`,
         "**If you never linked Google,** use Delete my data in the app. A player name is public, so an email can't prove the player is yours, and we can't delete an anonymous player on request. An anonymous player with no runs or board entries is deleted automatically after 30 days without using the app.",

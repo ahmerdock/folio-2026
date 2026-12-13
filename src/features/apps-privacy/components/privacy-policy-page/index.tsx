@@ -16,6 +16,7 @@ export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
     captionPrefix,
     captionEmphasis,
     captionSuffix,
+    title = PRIVACY_TITLE,
     dateLabel = "Last updated",
     lastUpdated,
     intro,
@@ -38,7 +39,7 @@ export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
             suffix={captionSuffix}
           />
           <h1 className="text-(length:--_typography---font-sizes--heading--h4) leading-none font-normal tracking-[-0.01em] uppercase">
-            {PRIVACY_TITLE}
+            {title}
           </h1>
           <p className="text-charcoal text-(length:--_typography---font-sizes--body--md)">
             {dateLabel}: {lastUpdated}

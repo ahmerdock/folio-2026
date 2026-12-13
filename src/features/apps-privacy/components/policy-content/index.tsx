@@ -4,7 +4,7 @@ import { IPolicyContentProps } from "./policy-content.interface";
 
 export default function PolicyContent(props: IPolicyContentProps) {
   const { content } = props;
-  const { paragraphs, listIntro, list, table, closing } = content;
+  const { paragraphs, listIntro, list, ordered, table, closing } = content;
 
   return (
     <>
@@ -18,7 +18,7 @@ export default function PolicyContent(props: IPolicyContentProps) {
           <PolicyText text={listIntro} />
         </p>
       )}
-      {list && (
+      {list && !ordered && (
         <ul className="flex flex-col gap-3">
           {list.map((item) => (
             <li key={item} className="flex items-start gap-3">
@@ -32,6 +32,23 @@ export default function PolicyContent(props: IPolicyContentProps) {
             </li>
           ))}
         </ul>
+      )}
+      {list && ordered && (
+        <ol className="flex flex-col gap-3">
+          {list.map((item, index) => (
+            <li key={item} className="flex items-start gap-4">
+              <span
+                aria-hidden="true"
+                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-lg leading-none text-white-secondary"
+              >
+                {index + 1}
+              </span>
+              <span>
+                <PolicyText text={item} />
+              </span>
+            </li>
+          ))}
+        </ol>
       )}
       {table && <PolicyTable table={table} />}
       {closing?.map((text) => (
