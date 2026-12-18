@@ -1,4 +1,9 @@
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/assets/icons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  RedditIcon,
+  WhatsappIcon,
+} from "@/assets/icons";
 import { INavLink, ISocialLink } from "@/interfaces";
 import { ROUTES } from "./routes";
 
@@ -30,6 +35,11 @@ export const SOCIAL_LINKS: ISocialLink[] = [
     label: "GitHub",
     href: "https://github.com/ahmerdock",
     Icon: GithubIcon,
+  },
+  {
+    label: "Reddit",
+    href: "https://www.reddit.com/user/ahmerdock/",
+    Icon: RedditIcon,
   },
 ];
 

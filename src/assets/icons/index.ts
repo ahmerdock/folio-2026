@@ -7,6 +7,7 @@ export { default as AboutMeBloomThreeIcon } from "./about-me-bloom-three-icon";
 export { default as AboutMeBloomFourIcon } from "./about-me-bloom-four-icon";
 export { default as LinkedinIcon } from "./linkedin-icon";
 export { default as GithubIcon } from "./github-icon";
+export { default as RedditIcon } from "./reddit-icon";
 export { default as CloseIcon } from "./close-icon";
 export { default as ArrowIcon } from "./arrow-icon";
 export { default as StepMarkerIcon } from "./step-marker-icon";
