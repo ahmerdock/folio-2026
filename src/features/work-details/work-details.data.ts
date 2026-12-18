@@ -13,8 +13,7 @@ export const AFTER_LINES_SPACER_CLASS = "pt-16 sm:pt-20 md:pt-25 lg:pt-37.5";
 
 // Shared by the sections: their padding and text colour, the heading size, and
 // the body text size.
-export const SECTION_CLASS =
-  "px-[5%] py-16 sm:py-20 md:py-25 lg:py-37.5";
+export const SECTION_CLASS = "px-[5%] py-16 sm:py-20 md:py-25 lg:py-37.5";
 export const SECTION_TITLE_CLASS =
   "text-(length:--_typography---font-sizes--heading--h4) leading-none font-normal tracking-[-0.01em] uppercase";
 export const BODY_TEXT_CLASS = "text-base lg:text-xl";

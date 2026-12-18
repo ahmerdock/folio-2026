@@ -16,7 +16,10 @@ export default function PolicyText(props: IPolicyTextProps) {
     if (match.index > cursor) nodes.push(text.slice(cursor, match.index));
     nodes.push(
       bold ? (
-        <strong key={match.index} className="font-semibold text-white-secondary">
+        <strong
+          key={match.index}
+          className="font-semibold text-white-secondary"
+        >
           {bold}
         </strong>
       ) : (

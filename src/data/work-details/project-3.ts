@@ -17,14 +17,7 @@ export const PROJECT_3_DETAILS: IWorkDetails = {
     { label: "Expertise", value: "Frontend Lead" },
     { label: "Duration", value: "Oct 2024 to Jun 2025" },
   ],
-  stack: [
-    "Next.js",
-    "React",
-    "Material UI",
-    "Redux",
-    "RTK Query",
-    "Socket.io",
-  ],
+  stack: ["Next.js", "React", "Material UI", "Redux", "RTK Query", "Socket.io"],
   links: [{ label: "Visit Site", href: "https://agenticcreed.ai/home" }],
   bannerImage: AgenticBannerImg,
   challenge: {

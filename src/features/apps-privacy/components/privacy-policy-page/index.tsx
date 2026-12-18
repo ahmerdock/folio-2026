@@ -30,7 +30,8 @@ export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
   return (
     <main
       id="main-content"
-      className="relative overflow-clip px-[5%] pt-32 pb-16 sm:pb-20 md:pt-40 md:pb-28 lg:pb-32">
+      className="relative overflow-clip px-[5%] pt-32 pb-16 sm:pb-20 md:pt-40 md:pb-28 lg:pb-32"
+    >
       <div className="mx-auto w-full max-w-[1680px]">
         <header className="flex flex-col gap-6">
           <Caption
@@ -90,7 +91,10 @@ export default function PrivacyPolicyPage(props: IPrivacyPolicyPageProps) {
               >
                 <PolicyContent content={content} />
                 {subsections?.map((subsection) => (
-                  <div key={subsection.title} className="mt-4 flex flex-col gap-4">
+                  <div
+                    key={subsection.title}
+                    className="mt-4 flex flex-col gap-4"
+                  >
                     <h3 className="text-2xl leading-none tracking-tight text-white-secondary uppercase md:text-3xl">
                       {subsection.title}
                     </h3>

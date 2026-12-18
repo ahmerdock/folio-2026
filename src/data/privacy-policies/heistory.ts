@@ -74,7 +74,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
         {
           title: "What stays on your phone",
           paragraphs: [
-            'Your best times, your last runs, your settings, the cached boards and ghosts, and your sign-in session are stored on your phone. The app does not back them up to Google\'s cloud backup. Uninstalling the app removes them, but **uninstalling does not delete your data on our server**; see [Delete your data](#delete-your-data) below.',
+            "Your best times, your last runs, your settings, the cached boards and ghosts, and your sign-in session are stored on your phone. The app does not back them up to Google's cloud backup. Uninstalling the app removes them, but **uninstalling does not delete your data on our server**; see [Delete your data](#delete-your-data) below.",
           ],
         },
       ],

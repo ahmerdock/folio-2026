@@ -6,7 +6,8 @@ export default function PolicySection(props: IPolicySectionProps) {
   return (
     <section
       id={id}
-      className="scroll-mt-32 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 border-t border-ash py-8 first:border-t-0 first:pt-0 md:gap-x-8 md:py-10">
+      className="scroll-mt-32 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 border-t border-ash py-8 first:border-t-0 first:pt-0 md:gap-x-8 md:py-10"
+    >
       <span className="nav-text-stroke font-heading text-3xl leading-none text-transparent md:text-5xl">
         {String(number).padStart(2, "0")}
       </span>

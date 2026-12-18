@@ -52,8 +52,7 @@ export default function HeroBanner() {
               sizes="210px"
               className="size-full object-cover"
             />
-          </span>
-          {" "}
+          </span>{" "}
           {HERO_TITLE_AFTER}
         </h1>
 
