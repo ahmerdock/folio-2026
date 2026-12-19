@@ -67,7 +67,7 @@ export const HEISTORY_DELETE_DATA: IPrivacyPolicy = {
       title: "What is kept, and for how long",
       list: [
         "**Crash reports** (Sentry) are not linked to your account, so they can't be looked up and deleted for you. They are deleted after 30 days.",
-        "**Session recordings** (Microsoft Clarity, only if you turned them on) are not linked to your account either. They are deleted after 30 days; Clarity keeps a small random sample for up to 9 months.",
+        "**Session recordings** (Microsoft Clarity, only if you turned them on) are not linked to your account either. They are deleted after 30 days; Clarity keeps a small random sample for up to 9 months. A recording can show your player name if it was on screen, even though the recording is not linked to your account.",
         "**App update checks and launch counts** (Expo) carry a random per-install ID, not your account, so they can't be looked up and deleted for you. They are kept as set by [Expo's privacy policy](https://expo.dev/privacy).",
         "**Server backups:** none on our current Supabase plan, so deleted data is gone at once.",
         "Other players' apps may show your old board place until they next download the boards.",

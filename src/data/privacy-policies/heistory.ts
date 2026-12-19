@@ -10,7 +10,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
   lastUpdated: "December 13, 2026",
   intro: `This policy covers the Heistory game for Android ("the app"), published on Google Play by Ahmer Dock ("we", "us"). Contact: ${CONTACT_EMAIL}.`,
   summary: [
-    "Heistory has no ads, no purchases and no analytics beyond an anonymous launch count.",
+    "Heistory has no ads, no purchases and no analytics beyond an anonymous launch count, and the session recordings you can choose to turn on.",
     "You can play without an account, without giving a name and without an internet connection.",
     "This page lists everything the app sends off your phone, why, who handles it, how long it is kept and how to delete it.",
   ],
@@ -60,7 +60,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
         {
           title: "Session recordings (only if you turn them on)",
           paragraphs: [
-            'Settings has a "Share session recordings" switch. It is **off** until you turn it on. When it is on, the app sends Microsoft Clarity a recording of what happens on screen while you play, plus your taps and swipes, so we can see where the game goes wrong or is confusing. We set Clarity to mask all text, so your name and email are hidden in recordings.',
+            'Settings has a "Share session recordings" switch. It is **off** until you turn it on. When it is on, the app sends Microsoft Clarity a recording of what happens on screen (menus, the map and result screens) while you play, plus your taps and swipes, so we can see where the game goes wrong or is confusing. Clarity hides your email address and anything you type. Other text on screen, such as player names, level numbers and times, is visible in recordings. The heist board itself and the lines between levels on the map do not appear in recordings.',
             "With recordings on, Clarity also receives a random per-install ID it creates, your phone model and Android version, and your IP address, which Clarity uses to work out your approximate location (such as your country). When a crash report is sent while recording is on, it includes a link to the matching recording.",
             "Turning the switch off stops recording at once, and the app does not start Clarity on later launches. Deleting your data also turns it off.",
           ],
@@ -168,7 +168,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
         "**In the app:** open Settings and tap **Delete my data**, then **Delete**. This needs an internet connection. It deletes, on our server: your account, your Google link, your name and name history, your runs, your all-time and weekly board entries, any transfer pass and your upload records. It also clears your best times and runs on the phone, turns session recordings off, and starts you over as a new player with a new name. Your sound, music and haptics settings stay. It cannot be undone.",
         `**By email, if you linked Google and can't use the app:** email ${CONTACT_EMAIL} **from the Google address linked to your player**, with your player name. We check that the address matches the one linked to that player and send a separate email to that address asking you to confirm. Once you reply, we delete the same data as the in-app delete within 30 days of your request and email you when it's done. We can't act on requests from any other address, or ones that aren't confirmed.`,
         "**If you never linked Google,** use Delete my data in the app. A player name is public, so an email can't prove the player is yours, and we can't delete an anonymous player on request. An anonymous player with no runs or board entries is deleted automatically after 30 days without using the app.",
-        "**What deleting does not remove:** crash reports and session recordings are not tied to your account, so they can't be found and deleted for you; they expire on the schedule above. Board places other players see update the next time their app downloads the boards.",
+        "**What deleting does not remove:** crash reports and session recordings are not tied to your account, so they can't be found and deleted for you; they expire on the schedule above. A recording can show your player name if it was on screen, even though the recording is not linked to your account. Board places other players see update the next time their app downloads the boards.",
       ],
     },
     {
