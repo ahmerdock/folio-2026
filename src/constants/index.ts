@@ -20,6 +20,12 @@ export const WHATSAPP_PHONE_INTL = `+${WHATSAPP_COUNTRY_CODE} ${WHATSAPP_LOCAL_N
 
 export const CONTACT_EMAIL = "contact@ahmerdock.com";
 
+// The Google Business Profile: its registered name and its permanent Maps
+// address (share.google short links can change).
+export const BUSINESS_NAME = "A.Dock";
+export const GOOGLE_PROFILE_URL =
+  "https://www.google.com/maps?cid=1321017034574372087";
+
 export const SOCIAL_LINKS: ISocialLink[] = [
   {
     label: "Whatsapp",

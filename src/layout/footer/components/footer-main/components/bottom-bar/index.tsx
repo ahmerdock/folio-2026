@@ -1,4 +1,9 @@
-import { BRAND_NAME, BRAND_TEXT } from "@/constants";
+import {
+  BRAND_NAME,
+  BRAND_TEXT,
+  BUSINESS_NAME,
+  GOOGLE_PROFILE_URL,
+} from "@/constants";
 
 export default function BottomBar() {
   return (
@@ -17,6 +22,14 @@ export default function BottomBar() {
       </p>
 
       <div className="flex flex-col items-center gap-2 text-center text-white/80 lg:items-end lg:text-right">
+        <a
+          href={GOOGLE_PROFILE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="text-(length:--_typography---font-sizes--body--md) underline underline-offset-4 hover:text-white"
+        >
+          {BUSINESS_NAME} on Google
+        </a>
         <p className="text-(length:--_typography---font-sizes--body--md)">
           © {new Date().getFullYear()} {BRAND_NAME}.
         </p>

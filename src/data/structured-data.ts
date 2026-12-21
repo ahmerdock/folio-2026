@@ -1,3 +1,8 @@
+import {
+  BUSINESS_NAME,
+  GOOGLE_PROFILE_URL,
+  WHATSAPP_PHONE_INTL,
+} from "@/constants";
 import { ROUTES } from "@/constants/routes";
 import { IWork } from "@/interfaces";
 import {
@@ -28,7 +33,7 @@ const HOME_PAGE_ID = `${SITE_URL}/#webpage`;
 // when the content changes: it is a recency signal for search engines and AI
 // answers, so it should not drift from the truth.
 const SITE_PUBLISHED = "2026-11-20";
-export const SITE_MODIFIED = "2026-11-20";
+export const SITE_MODIFIED = "2026-12-21";
 
 // The same person as on the home page, restated with a name so a project page
 // still reads on its own.
@@ -93,6 +98,9 @@ export function getHomeStructuredData() {
         "@type": "ProfessionalService",
         "@id": SERVICE_ID,
         name: `${SITE_NAME} - ${SITE_ROLE}`,
+        alternateName: BUSINESS_NAME,
+        telephone: WHATSAPP_PHONE_INTL,
+        hasMap: GOOGLE_PROFILE_URL,
         description: SITE_SUMMARY,
         url: SITE_URL,
         image: OG_IMAGE_URL,
@@ -102,7 +110,7 @@ export function getHomeStructuredData() {
           "@type": "PostalAddress",
           addressCountry: SITE_LOCATION.country,
         },
-        sameAs: SITE_PROFILE_URLS,
+        sameAs: [...SITE_PROFILE_URLS, GOOGLE_PROFILE_URL],
         makesOffer: SITE_SERVICES.map((service) => ({
           "@type": "Offer",
           itemOffered: {
