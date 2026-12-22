@@ -7,7 +7,7 @@ export const HEISTORY_DELETE_DATA: IPrivacyPolicy = {
   captionEmphasis: "(Android)",
   captionSuffix: " Game",
   title: "Delete your data",
-  lastUpdated: "December 13, 2026",
+  lastUpdated: "December 22, 2026",
   intro:
     "This page explains how to delete your data from Heistory, the stealth heist game on Google Play by Ahmer Dock.",
   summary: [
@@ -69,6 +69,8 @@ export const HEISTORY_DELETE_DATA: IPrivacyPolicy = {
         "**Crash reports** (Sentry) are not linked to your account, so they can't be looked up and deleted for you. They are deleted after 30 days.",
         "**Session recordings** (Microsoft Clarity, only if you turned them on) are not linked to your account either. They are deleted after 30 days; Clarity keeps a small random sample for up to 9 months. A recording can show your player name if it was on screen, even though the recording is not linked to your account.",
         "**App update checks and launch counts** (Expo) carry a random per-install ID, not your account, so they can't be looked up and deleted for you. They are kept as set by [Expo's privacy policy](https://expo.dev/privacy).",
+        "**Ad data** is held by Google AdMob, not by us, so we can't delete it for you. Reset your advertising ID in Android Settings > Google > Ads, or manage ad settings at [myadcenter.google.com](https://myadcenter.google.com).",
+        "**Your purchase** belongs to your Google Play account and is not removed by deleting your Heistory data. Our server's purchase record holds only a hash of the token with no link to you, so there is nothing of yours to delete there.",
         "**Server backups:** none on our current Supabase plan, so deleted data is gone at once.",
         "Other players' apps may show your old board place until they next download the boards.",
       ],

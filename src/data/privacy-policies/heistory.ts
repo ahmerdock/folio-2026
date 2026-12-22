@@ -7,10 +7,10 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
   captionEmphasis: "(Android)",
   captionSuffix: " Game",
   dateLabel: "Effective date",
-  lastUpdated: "December 13, 2026",
+  lastUpdated: "December 22, 2026",
   intro: `This policy covers the Heistory game for Android ("the app"), published on Google Play by Ahmer Dock ("we", "us"). Contact: ${CONTACT_EMAIL}.`,
   summary: [
-    "Heistory has no ads, no purchases and no analytics beyond an anonymous launch count, and the session recordings you can choose to turn on.",
+    "Heistory shows ads after your first few heists, offers one one-time purchase that removes them, and has no analytics beyond an anonymous launch count, and the session recordings you can choose to turn on.",
     "You can play without an account, without giving a name and without an internet connection.",
     "This page lists everything the app sends off your phone, why, who handles it, how long it is kept and how to delete it.",
   ],
@@ -72,6 +72,18 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
           ],
         },
         {
+          title: "Ads (everyone, until you remove them)",
+          paragraphs: [
+            'After your fifth finished heist the app shows ads from Google AdMob: a small banner on the map screen and a full-screen ad after some heists. To show them, Google AdMob collects your phone\'s advertising ID (or an app set ID), your IP address, ad interactions, and device and diagnostic details, under [Google\'s privacy policy](https://policies.google.com/privacy). Where the law requires it (for example in the EEA and UK), the app asks for your consent first, and Settings has an "Ad privacy options" row to change your choice. Ads are limited to a PG rating and are not aimed at children. You can reset your advertising ID or opt out of personalised ads in Android Settings > Google > Ads. Buying "Remove ads" stops the ads and the ad SDK start-up.',
+          ],
+        },
+        {
+          title: "Purchases (only if you buy Remove ads)",
+          paragraphs: [
+            'Google Play handles the payment; we never see your card or your Google account. When you buy, the app sends the purchase token to our server, which checks it with Google Play and records a one-way hash of the token, the product and the time. The record holds no account ID, no name and no order ID, so it cannot be tied to you. To limit abuse, the server briefly keeps a count of checks per player account; those rows expire within an hour. Whether ads are removed is decided on your phone from Google Play\'s own purchase record, so "Restore purchase" in Settings brings it back on a new phone.',
+          ],
+        },
+        {
           title: "What stays on your phone",
           paragraphs: [
             "Your best times, your last runs, your settings, the cached boards and ghosts, and your sign-in session are stored on your phone. The app does not back them up to Google's cloud backup. Uninstalling the app removes them, but **uninstalling does not delete your data on our server**; see [Delete your data](#delete-your-data) below.",
@@ -82,13 +94,13 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
     {
       title: "What we don't collect",
       paragraphs: [
-        "No contacts, photos, files, precise location, microphone, camera, advertising ID, payment details or messages. The app has no chat.",
+        "No contacts, photos, files, precise location, microphone, camera, payment card details or messages. We never see your card or your Google Play account: Google handles the payment. The app has no chat.",
       ],
     },
     {
       title: "Who processes your data",
       paragraphs: [
-        "We do not sell your data or share it with anyone for advertising. These companies process it for us, under their own terms and privacy policies:",
+        'We do not sell your data. Google AdMob receives data to show ads (see "Ads" and "Purchases" above). These companies process it for us, under their own terms and privacy policies:',
       ],
       table: {
         headers: ["Company", "What it does for us", "Data it handles"],
@@ -117,6 +129,16 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
             "Microsoft Corporation (Clarity)",
             "Session recordings, only if you turn them on",
             "Recordings, taps, device details, the Clarity per-install ID, IP address",
+          ],
+          [
+            "Google LLC (AdMob)",
+            "Shows ads, until you remove them",
+            "Advertising ID or app set ID, IP address, ad interactions, device and diagnostic details",
+          ],
+          [
+            "Google LLC (Google Play)",
+            "Takes payment, confirms Remove ads",
+            "The purchase and its token; our server records only a hash of the token",
           ],
         ],
       },

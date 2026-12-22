@@ -26,7 +26,8 @@ export const APP_POLICIES: IAppPolicyLink[] = [
   {
     slug: "heistory",
     name: "Heistory",
-    description: "Heist game. No ads, no purchases, play without an account.",
+    description:
+      "Heist game. Ads with a one-time removal, play without an account.",
     lastUpdated: HEISTORY_POLICY.lastUpdated,
   },
 ];

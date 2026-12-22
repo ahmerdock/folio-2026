@@ -6,7 +6,7 @@ import { PrivacyPolicyPage } from "@/features";
 export const metadata: Metadata = {
   title: "Heistory Privacy Policy | Ahmer Dock",
   description:
-    "Heistory has no ads, no purchases and no analytics events. Read what the game sends off your phone, who handles it, how long it is kept and how to delete it.",
+    "Heistory shows ads, with a one-time purchase to remove them. Read what the game sends off your phone, who handles it, how long it is kept and how to delete it.",
   alternates: { canonical: `${ROUTES.APPS_PRIVACY}/heistory` },
 };
 
