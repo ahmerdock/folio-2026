@@ -66,6 +66,13 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
           ],
         },
         {
+          title: "New-heist notifications (only if you turn them on)",
+          paragraphs: [
+            "The app can tell you when new heists arrive. It is off unless you say yes to the one-time question or turn on \"New heist notifications\" in Settings, and Android asks for its own permission. When it is on, the app gets a push token: an address Expo creates for this install so a message can reach your phone. Our server stores the token, the app's update version and the dates it was first and last seen. It is not stored with your account ID, player name or email. To send a message, we give the token to Expo, which delivers it through Google's Firebase Cloud Messaging.",
+            'Turning the switch off removes the token from our server; if the phone is offline, the app removes it the next time it can. "Delete my data" does the same. A token not seen for 180 days is deleted automatically, as is one that Google reports as no longer in use.',
+          ],
+        },
+        {
           title: "App updates and launch counts (everyone, release builds)",
           paragraphs: [
             "To deliver fixes without a store update, the app asks Expo for an update when it starts. Each check sends a random ID that Expo's library creates once per install (the EAS client ID), your platform (Android) and the app's build version, and Expo sees your IP address. Each time the app starts from closed, it also sends Expo one launch event with that same ID, the app version, the platform and your Android version, so we can count how many people play and on which versions. The ID is not your account ID and is not linked to your name or email. Both are needed to keep the game working and up to date, so there is no switch to turn them off.",
@@ -122,8 +129,13 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
           ],
           [
             "650 Industries, Inc. (Expo)",
-            "App updates and launch counts",
-            "The EAS client ID, app version, platform, Android version, IP address",
+            "App updates, launch counts, notifications",
+            "The EAS client ID, app version, platform, Android version, IP address, push token and message",
+          ],
+          [
+            "Google LLC (Firebase Cloud Messaging)",
+            "Delivers notifications, if you turn them on",
+            "Push token, message, IP address",
           ],
           [
             "Microsoft Corporation (Clarity)",
@@ -164,6 +176,10 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
             "Weekly board entries",
             "Until the next weekly board starts (Monday 00:00 UTC)",
           ],
+          [
+            "Push token (notifications)",
+            "Until you turn notifications off or delete your data, or 180 days after it was last seen",
+          ],
           ["Upload IP records", "10 minutes"],
           ["Transfer passes", "7 days, or until used"],
           [
@@ -187,9 +203,10 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
       title: "Delete your data",
       paragraphs: [
         `Step-by-step guide: [Delete your Heistory data](${ROUTES.APPS_PRIVACY}/heistory/delete-data).`,
-        "**In the app:** open Settings and tap **Delete my data**, then **Delete**. This needs an internet connection. It deletes, on our server: your account, your Google link, your name and name history, your runs, your all-time and weekly board entries, any transfer pass and your upload records. It also clears your best times and runs on the phone, turns session recordings off, and starts you over as a new player with a new name. Your sound, music and haptics settings stay. It cannot be undone.",
+        "**In the app:** open Settings and tap **Delete my data**, then **Delete**. This needs an internet connection. It deletes, on our server: your account, your Google link, your name and name history, your runs, your all-time and weekly board entries, any transfer pass and your upload records, and it removes this phone's notification token. It also clears your best times and runs on the phone, turns session recordings off, and starts you over as a new player with a new name. Your sound, music and haptics settings stay. It cannot be undone.",
         `**By email, if you linked Google and can't use the app:** email ${CONTACT_EMAIL} **from the Google address linked to your player**, with your player name. We check that the address matches the one linked to that player and send a separate email to that address asking you to confirm. Once you reply, we delete the same data as the in-app delete within 30 days of your request and email you when it's done. We can't act on requests from any other address, or ones that aren't confirmed.`,
         "**If you never linked Google,** use Delete my data in the app. A player name is public, so an email can't prove the player is yours, and we can't delete an anonymous player on request. An anonymous player with no runs or board entries is deleted automatically after 30 days without using the app.",
+        'Notification tokens are not linked to your account or name, so an emailed request can\'t find yours. It is removed when you turn the switch off, use "Delete my data" in the app, or after 180 days unseen.',
         "**What deleting does not remove:** crash reports and session recordings are not tied to your account, so they can't be found and deleted for you; they expire on the schedule above. A recording can show your player name if it was on screen, even though the recording is not linked to your account. Board places other players see update the next time their app downloads the boards.",
       ],
     },

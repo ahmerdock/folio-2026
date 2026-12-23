@@ -58,6 +58,7 @@ export const HEISTORY_DELETE_DATA: IPrivacyPolicy = {
         "your all-time and weekly leaderboard entries",
         "any pending account transfer pass",
         "your upload rate-limit records",
+        "this phone's notification token, if you turned notifications on (in-app delete)",
       ],
       closing: [
         "On your phone (in-app delete only): your best times, last runs, queued uploads and cached boards are cleared, session recordings are turned off, and you start over as a new player. Sound, music and haptics settings stay.",
@@ -66,6 +67,7 @@ export const HEISTORY_DELETE_DATA: IPrivacyPolicy = {
     {
       title: "What is kept, and for how long",
       list: [
+        'Notification tokens are not linked to your account or player name, so an emailed request can\'t find yours. Turn off "New heist notifications" in Settings or use Delete my data to remove it. A token not seen for 180 days is deleted automatically.',
         "**Crash reports** (Sentry) are not linked to your account, so they can't be looked up and deleted for you. They are deleted after 30 days.",
         "**Session recordings** (Microsoft Clarity, only if you turned them on) are not linked to your account either. They are deleted after 30 days; Clarity keeps a small random sample for up to 9 months. A recording can show your player name if it was on screen, even though the recording is not linked to your account.",
         "**App update checks and launch counts** (Expo) carry a random per-install ID, not your account, so they can't be looked up and deleted for you. They are kept as set by [Expo's privacy policy](https://expo.dev/privacy).",
