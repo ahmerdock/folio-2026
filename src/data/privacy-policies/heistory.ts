@@ -7,7 +7,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
   captionEmphasis: "(Android)",
   captionSuffix: " Game",
   dateLabel: "Effective date",
-  lastUpdated: "December 22, 2026",
+  lastUpdated: "December 23, 2026",
   intro: `This policy covers the Heistory game for Android ("the app"), published on Google Play by Ahmer Dock ("we", "us"). Contact: ${CONTACT_EMAIL}.`,
   summary: [
     "Heistory shows ads after your first few heists, offers one one-time purchase that removes them, and has no analytics beyond an anonymous launch count, and the session recordings you can choose to turn on.",

@@ -7,7 +7,7 @@ export const HEISTORY_DELETE_DATA: IPrivacyPolicy = {
   captionEmphasis: "(Android)",
   captionSuffix: " Game",
   title: "Delete your data",
-  lastUpdated: "December 22, 2026",
+  lastUpdated: "December 23, 2026",
   intro:
     "This page explains how to delete your data from Heistory, the stealth heist game on Google Play by Ahmer Dock.",
   summary: [
