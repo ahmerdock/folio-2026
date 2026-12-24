@@ -82,6 +82,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
           title: "Ads (everyone, until you remove them)",
           paragraphs: [
             'After your fifth finished heist the app shows ads from Google AdMob: a small banner on the map screen and a full-screen ad after some heists. To show them, Google AdMob collects your phone\'s advertising ID (or an app set ID), your IP address, ad interactions, and device and diagnostic details, under [Google\'s privacy policy](https://policies.google.com/privacy). Where the law requires it (for example in the EEA and UK), the app asks for your consent first, and Settings has an "Ad privacy options" row to change your choice. Ads are limited to a PG rating and are not aimed at children. You can reset your advertising ID or opt out of personalised ads in Android Settings > Google > Ads. Buying "Remove ads" stops the ads and the ad SDK start-up.',
+            'If you live in the United States: some state privacy laws treat sharing information with advertising partners for personalised ads as a "sale" or "sharing" of personal information, even when no money is paid for it. Where these laws apply, you can opt out at any time in the game under Settings > Ad privacy options, by choosing "Don\'t sell or share my data". You will still see ads, but your information will not be sold or shared to choose them.',
           ],
         },
         {
@@ -113,7 +114,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
     {
       title: "Who processes your data",
       paragraphs: [
-        'We do not sell your data. Google AdMob receives data to show ads (see "Ads" and "Purchases" above). These companies process it for us, under their own terms and privacy policies:',
+        'We do not sell your data for money. Google AdMob receives data to show ads (see "Ads" and "Purchases" above). These companies process it for us, under their own terms and privacy policies:',
       ],
       table: {
         headers: ["Company", "What it does for us", "Data it handles"],
