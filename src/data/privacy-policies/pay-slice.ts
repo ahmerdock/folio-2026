@@ -5,7 +5,7 @@ export const PAY_SLICE_POLICY: IPrivacyPolicy = {
   captionPrefix: "Pay Slice ",
   captionEmphasis: "(Android)",
   captionSuffix: " App",
-  lastUpdated: "December 2, 2026",
+  lastUpdated: "December 24, 2026",
   intro:
     'Pay Slice ("the app") is an expense planning app for Android, developed by Ahmer Dock ("I", "me"). This policy explains what information the app handles.',
   summary: [
@@ -54,7 +54,13 @@ export const PAY_SLICE_POLICY: IPrivacyPolicy = {
     {
       title: "Internet access",
       paragraphs: [
-        "The app requests internet permission only so that Google Play can process tips, so that the links in Settings (my GitHub, LinkedIn and website) can open, so that it can send the anonymous launch event described below, and for signing in with Google and saving or reading your backup in Google Drive. Tapping a link opens it in your browser, and that site's own privacy policy applies from then on.",
+        "The app requests internet permission only so that Google Play can process tips, so that the links in Settings (my GitHub, LinkedIn, website and feedback form) can open, so that it can send the anonymous launch event described below, and for signing in with Google and saving or reading your backup in Google Drive. Tapping a link opens it in your browser, and that site's own privacy policy applies from then on.",
+      ],
+    },
+    {
+      title: "Feedback form",
+      paragraphs: [
+        "The app contains a link to a feedback form (Google Forms). If you submit it, the information you enter there is handled under [Google's privacy policy](https://policies.google.com/privacy), and I will use it only to respond to you and improve the app.",
       ],
     },
     {

@@ -7,7 +7,7 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
   captionEmphasis: "(Android)",
   captionSuffix: " Game",
   dateLabel: "Effective date",
-  lastUpdated: "December 23, 2026",
+  lastUpdated: "December 24, 2026",
   intro: `This policy covers the Heistory game for Android ("the app"), published on Google Play by Ahmer Dock ("we", "us"). Contact: ${CONTACT_EMAIL}.`,
   summary: [
     "Heistory shows ads after your first few heists, offers one one-time purchase that removes them, and has no analytics beyond an anonymous launch count, and the session recordings you can choose to turn on.",
@@ -88,6 +88,12 @@ export const HEISTORY_POLICY: IPrivacyPolicy = {
           title: "Purchases (only if you buy Remove ads)",
           paragraphs: [
             'Google Play handles the payment; we never see your card or your Google account. When you buy, the app sends the purchase token to our server, which checks it with Google Play and records a one-way hash of the token, the product and the time. The record holds no account ID, no name and no order ID, so it cannot be tied to you. To limit abuse, the server briefly keeps a count of checks per player account; those rows expire within an hour. Whether ads are removed is decided on your phone from Google Play\'s own purchase record, so "Restore purchase" in Settings brings it back on a new phone.',
+          ],
+        },
+        {
+          title: "Feedback (only if you send it)",
+          paragraphs: [
+            '"Send feedback" in Settings opens a Google Form in your browser. We receive what you write there, plus your email address and phone model if you choose to add them. We use them only to reply and to improve the game. Google Forms handles the form under [Google\'s privacy policy](https://policies.google.com/privacy). Feedback isn\'t linked to your player account, so "Delete my data" doesn\'t remove it; email us to have it deleted.',
           ],
         },
         {

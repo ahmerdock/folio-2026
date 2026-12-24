@@ -5,7 +5,7 @@ export const COUCH_BEAM_POLICY: IPrivacyPolicy = {
   captionPrefix: "Couch Beam ",
   captionEmphasis: "(Android)",
   captionSuffix: " App",
-  lastUpdated: "November 13, 2026",
+  lastUpdated: "December 24, 2026",
   intro:
     'Couch Beam ("the app") is a remote control app for Android TV and Google TV devices. It is developed by Ahmer Dock ("we", "us"). This policy explains what information the app handles and why.',
   summary: [
@@ -69,6 +69,12 @@ export const COUCH_BEAM_POLICY: IPrivacyPolicy = {
       ],
       closing: [
         "We may also disclose information if required to do so by law.",
+      ],
+    },
+    {
+      title: "Feedback form",
+      paragraphs: [
+        "The app contains a link to a feedback form (Google Forms). If you submit it, the information you enter there is handled under [Google's privacy policy](https://policies.google.com/privacy), and we will use it only to respond to you and improve the app.",
       ],
     },
     {
