@@ -10,7 +10,7 @@ export const BLOCK_QUILT_POLICY: IPrivacyPolicy = {
     'This privacy policy explains how the Android game Block Quilt ("the game") handles your information. The game is made by Ahmer Dock ("I", "me").',
   summary: [
     "You can play without an account. Your progress is stored on your phone.",
-    "I run no server for the game, and I do not sell your information.",
+    "I run no server for the game, and I do not sell your information for money.",
     "The game shows ads from Google, and Google collects some information to do so.",
     "Signing in to Google Play Games is optional.",
   ],
@@ -34,6 +34,7 @@ export const BLOCK_QUILT_POLICY: IPrivacyPolicy = {
       closing: [
         "I do not receive this information about you individually. I see only totals, such as how many ads were shown and what they earned.",
         "Where the law requires it, the game asks for your choice before it loads any ads. You can change that choice later in the game under Settings > Ad privacy choices, which appears where it applies. You can also reset or delete your advertising ID in your phone's settings.",
+        'If you live in the United States: some state privacy laws treat sharing information with advertising partners for personalised ads as a "sale" or "sharing" of personal information, even when no money is paid for it. Where these laws apply, you can opt out at any time in the game under Settings > Ad privacy choices, by choosing "Don\'t sell or share my data". You will still see ads, but your information will not be sold or shared to choose them.',
         'If you buy "Remove ads", the game stops loading ads.',
         "Learn more: [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites) and [Google's Privacy Policy](https://policies.google.com/privacy).",
       ],
